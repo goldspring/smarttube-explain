@@ -46,6 +46,6 @@ base64 < "$keys/release.p12" | gh secret set KEYSTORE_BASE64 --repo "$repo" --en
 gh secret set KEYSTORE_PASSWORD --repo "$repo" --env release < "$keys/password.txt"
 gh variable set CERT_SHA256 --repo "$repo" --env release --body "$cert"
 
-# 最後に送る。ここで最初のビルドが始まる
-git -c credential.helper= -c credential.helper='!gh auth git-credential' push "https://github.com/$repo.git" HEAD:refs/heads/main
+# 最後に送る。ここで最初のビルドが始まる。履歴が300MBほどあるので、送信バッファを広げる
+git -c http.postBuffer=1048576000 -c credential.helper= -c credential.helper='!gh auth git-credential' push "https://github.com/$repo.git" HEAD:refs/heads/main
 echo "完了。鍵の控え: $keys（パスワード管理アプリなど、別の場所にも保存してください）"
