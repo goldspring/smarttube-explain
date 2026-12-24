@@ -1,0 +1,27 @@
+// 自分用flavorの定義。上流のファイルを変えずに済むよう、ここにまとめる。
+// 同じ上流版で自分だけの修正を出すときに1ずつ上げる。0〜9のみ(10は次の上流版と重なる)。
+def forkRevision = 0
+assert forkRevision in 0..9
+
+android {
+    productFlavors {
+        stexplain {
+            applicationId "fork.smarttube.explain"
+            minSdkVersion 21
+            targetSdkVersion project.properties.compileSdkVersion
+            versionCode android.defaultConfig.versionCode * 10 + forkRevision
+            versionNameSuffix "-explain.${forkRevision}"
+            // このflavorを持たないライブラリモジュールではstfdroidを使う(Firebaseなし)
+            matchingFallbacks = ['stfdroid']
+            // 画面の確認用: ./gradlew ... -PsceneExplainApiUrl=http://10.0.2.2:8099 で模擬サーバーにつなぐ
+            if (project.hasProperty('sceneExplainApiUrl')) {
+                resValue 'string', 'scene_explain_api_url', project.property('sceneExplainApiUrl')
+            }
+        }
+    }
+}
+
+dependencies {
+    testStexplainImplementation 'junit:junit:' + junitVersion
+    testStexplainImplementation 'org.json:json:20180813' // 単体テストではAndroid側のorg.jsonが動かない
+}

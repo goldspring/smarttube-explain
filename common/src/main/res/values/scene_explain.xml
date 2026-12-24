@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="action_scene_explain" type="id"/>
+    <string translatable="false" name="action_scene_explain">場面を解説</string>
+    <string translatable="false" name="scene_range_title">解説する場面を選んでください</string>
+    <string translatable="false" name="scene_range_start">最初  ◀  %1$s  ▶</string>
+    <string translatable="false" name="scene_range_end">最後  ◀  %1$s  ▶</string>
+    <string translatable="false" name="scene_range_length">%1$d秒間</string>
+    <string translatable="false" name="scene_range_preview">区間を再生</string>
+    <string translatable="false" name="scene_range_preview_stop">再生を止める</string>
+    <string translatable="false" name="scene_range_confirm">解説する</string>
+    <string translatable="false" name="scene_range_unsupported">ライブ配信など、長さの分からない動画は解説できません</string>
+    <string translatable="false" name="scene_explain_api_url">https://generativelanguage.googleapis.com</string>
+    <string translatable="false" name="scene_explain_title">場面を解説  %1$s〜%2$s</string>
+    <string translatable="false" name="scene_explain_loading">Geminiが場面を見ています…</string>
+    <string translatable="false" name="scene_explain_writing">解説を書いています…</string>
+    <string translatable="false" name="scene_explain_retrying">うまく届かなかったため、もう一度試しています…</string>
+    <string translatable="false" name="scene_explain_done">AIによる解説です。間違っていることがあります。</string>
+    <string translatable="false" name="scene_explain_incomplete">解説が途中で切れました。「もう一度」を押すとやり直せます。</string>
+    <string translatable="false" name="scene_explain_reselect">区間を選び直す</string>
+    <string translatable="false" name="scene_explain_again">もう一度</string>
+    <string translatable="false" name="scene_explain_change_key">キーを変更</string>
+    <string translatable="false" name="scene_explain_key_title">Gemini APIキーを入力</string>
+    <string translatable="false" name="scene_explain_key_invalid">キーを保存できませんでした。半角の英数字と記号だけか確かめてください。</string>
+    <string translatable="false" name="scene_explain_error_key">APIキーが受け付けられませんでした。「キーを変更」から入力し直してください。</string>
+    <string translatable="false" name="scene_explain_error_quota">Geminiの利用上限に達しました。しばらく待ってから試してください。</string>
+    <string translatable="false" name="scene_explain_error_busy">Geminiが混み合っています。少し待ってから「もう一度」を押してください。</string>
+    <string translatable="false" name="scene_explain_error_blocked">Geminiがこの場面への回答を控えました。区間を変えると通ることがあります。</string>
+    <string translatable="false" name="scene_explain_error_network">Geminiにつながりませんでした。ネットワークを確かめてください。</string>
+    <string translatable="false" name="scene_explain_error_other">解説を取得できませんでした。限定公開や非公開の動画は解説できません。</string>
+</resources>

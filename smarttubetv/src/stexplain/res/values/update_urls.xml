@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 自分のリリースだけを見る。公式の更新は fork-update.yml で取り込んでから出す -->
+    <string-array name="update_urls">
+        <item>https://github.com/goldspring/smarttube-explain/releases/latest/download/smarttube_explain.json</item>
+    </string-array>
+</resources>

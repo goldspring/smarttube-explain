@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string translatable="false" name="app_name">SmartTube 解説</string>
+    <string translatable="false" name="browse_title">SmartTube 解説</string>
+    <string translatable="false" name="search_label">SmartTube 解説</string>
+    <!-- leanbackassistantのstfdroid用Manifestと同じ形(applicationId + .search_provider)にする -->
+    <string translatable="false" name="search_authority">fork.smarttube.explain.search_provider</string>
+</resources>
