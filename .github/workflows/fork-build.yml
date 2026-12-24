@@ -3,6 +3,7 @@ name: ビルドと公開
 on:
   push:
     branches: [main, 'update/**']
+  workflow_dispatch:
 
 permissions: {}
 concurrency:
