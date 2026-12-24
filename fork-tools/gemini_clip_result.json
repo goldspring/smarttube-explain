@@ -1,0 +1,88 @@
+{
+ "model": "gemini-3.8-flash",
+ "window": 20,
+ "results": [
+  {
+   "case": "短い動画・区間指定",
+   "mode": "clip",
+   "video": {
+    "id": "9hE5-98ZeCg",
+    "sec": 149,
+    "start": 60
+   },
+   "seconds": 171.3,
+   "usage": {
+    "promptTokenCount": 1850,
+    "candidatesTokenCount": 60,
+    "totalTokenCount": 2034,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 29
+     },
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1821
+     }
+    ],
+    "thoughtsTokenCount": 124,
+    "serviceTier": "standard"
+   },
+   "text": "I can do that. Multimodal refers to the ability to process and understand different types of data like text, images and audio all together. Does that help? Yeah. Um I need to demo the interruptions feature next. Can you tell me a really boring kind of once upon a time sort of story?",
+   "finish": "STOP",
+   "verdict": "判定不能(音声トークンの内訳なし)"
+  },
+  {
+   "case": "長い動画・区間指定",
+   "mode": "clip",
+   "video": {
+    "id": "XEzRZ35urlk",
+    "sec": 6763,
+    "start": 1250
+   },
+   "seconds": 90.9,
+   "usage": {
+    "promptTokenCount": 1850,
+    "candidatesTokenCount": 26,
+    "totalTokenCount": 2331,
+    "promptTokensDetails": [
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1821
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 29
+     }
+    ],
+    "thoughtsTokenCount": 455,
+    "serviceTier": "standard"
+   },
+   "text": "To share more, please welcome for the first time on the I/O stage, Sir Demis. Sundar, hey.",
+   "finish": "STOP",
+   "verdict": "判定不能(音声トークンの内訳なし)"
+  },
+  {
+   "case": "長い動画・区間指定+文字起こし層",
+   "mode": "transcript",
+   "video": {
+    "id": "XEzRZ35urlk",
+    "sec": 6763,
+    "start": 1250
+   },
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "seconds": 6.3
+  },
+  {
+   "case": "長い動画・AGENTIC+時刻を文章で指定",
+   "mode": "agentic",
+   "video": {
+    "id": "XEzRZ35urlk",
+    "sec": 6763,
+    "start": 1250
+   },
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "seconds": 24.6
+  }
+ ]
+}

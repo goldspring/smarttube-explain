@@ -1,0 +1,48 @@
+name: 公式ベータ版の取り込み
+
+on:
+  schedule:
+    - cron: '17 21 * * *' # 日本時間の毎朝6:17
+  workflow_dispatch:
+
+permissions: {}
+concurrency: fork-update
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # 公式のワークフロー変更を含む履歴も送れるよう、このリポジトリ専用の鍵でプッシュする。
+      # 鍵でのプッシュは fork-build.yml も動かす。このジョブでは公式のコードを実行しない
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 0
+          ssh-key: ${{ secrets.UPDATE_DEPLOY_KEY }}
+      - name: 新しいベータ版を取り込む
+        id: update
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 fork-tools/ci/upstream_update.py "$RUNNER_TEMP/report.md" >> "$GITHUB_OUTPUT"
+      - name: 確認用のプルリクエストを作る
+        if: steps.update.outputs.status == 'merged'
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+          BRANCH: ${{ steps.update.outputs.branch }}
+        run: |
+          git push origin "HEAD:refs/heads/$BRANCH"
+          gh pr create --base "$GITHUB_REF_NAME" --head "$BRANCH" --title "公式ベータ版 $VERSION を取り込み" --body-file "$RUNNER_TEMP/report.md"
+      - name: 自動で進められないことを知らせる
+        if: steps.update.outputs.status == 'stopped'
+        run: |
+          title='公式の取り込みが止まっています'
+          if [ -z "$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[].number')" ]; then
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/report.md"
+          fi
