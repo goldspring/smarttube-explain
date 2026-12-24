@@ -255,3 +255,4 @@ dependencies {
 
     implementation 'androidx.work:work-runtime:' + workVersion
 }
+apply from: 'fork.gradle'

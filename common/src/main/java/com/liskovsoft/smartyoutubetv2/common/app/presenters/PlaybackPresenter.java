@@ -64,6 +64,7 @@ public class PlaybackPresenter extends BasePresenter<PlaybackView> implements Pl
         mEventListeners.add(new SponsorBlockController());
         mEventListeners.add(new AutoFrameRateController());
         mEventListeners.add(new HQDialogController());
+        mEventListeners.add(new fork.sceneexplain.SceneExplainController());
         mEventListeners.add(new ChatController());
         mEventListeners.add(new CommentsController());
     }
