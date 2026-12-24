@@ -1,0 +1,151 @@
+{
+ "video": "7QhqIWHbyD4",
+ "start": 8,
+ "window": 20,
+ "rows": [
+  {
+   "round": 1,
+   "variant": "3.8 Flash / 思考medium(既定)",
+   "model": "gemini-3.8-flash",
+   "level": "medium",
+   "error": "TimeoutError: The read operation timed out",
+   "total": 180.3
+  },
+  {
+   "round": 1,
+   "variant": "3.8 Flash / 思考low",
+   "model": "gemini-3.8-flash",
+   "level": "low",
+   "first": 27.7,
+   "total": 29.3,
+   "usage": {
+    "promptTokenCount": 1988,
+    "candidatesTokenCount": 158,
+    "totalTokenCount": 2146,
+    "promptTokensDetails": [
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1820
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     }
+    ],
+    "serviceTier": "standard"
+   },
+   "finish": "STOP",
+   "text": "**書き起こし**\n王姨，幫我安排一下明天相親，能儘快領證的那種。\n\n**意味**\n王さんのおばさん、明日のお見合いを手配してくれませんか。できるだけ早く婚姻届を出せるような相手でお願いします。\n\n**解説**\n1. **王姨**：親族でなくても親しい年長女性を「姓＋姨」と呼ぶ中国特有の親愛表現。（確信度：高）\n2. **領證**：直訳は「証書を受け取る」だが、日常会話では「結婚登記をして結婚証（婚姻届受理証明書）を取得する＝法的に結婚する」ことを指す定番表現。（確信度：高）"
+  },
+  {
+   "round": 1,
+   "variant": "3.5 Flash-Lite / 思考minimal(既定)",
+   "model": "gemini-3.5-flash-lite",
+   "level": "minimal",
+   "first": 3.6,
+   "total": 5.7,
+   "usage": {
+    "promptTokenCount": 1988,
+    "candidatesTokenCount": 128,
+    "totalTokenCount": 2116,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     },
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1820
+     }
+    ],
+    "serviceTier": "standard"
+   },
+   "finish": null,
+   "text": "1. 書き起こし\n這肚子都快六個月了，陸安還沒跟我領證。肯定是還惦記著秦暖。我不管，你趕快把她嫁出去！林浩明天就出來了，你給秦暖說，讓他和林浩結婚去。王姨，幫我安排一下明天相親，能儘快領證的那種。\n\n2. 意味\nこのお腹はもうすぐ6ヶ月になるのに、陸安（ルー・アン）はまだ私と婚姻届を出してくれない。きっとまだ秦暖（チン・ヌアン）のことを気に"
+  },
+  {
+   "round": 2,
+   "variant": "3.8 Flash / 思考medium(既定)",
+   "model": "gemini-3.8-flash",
+   "level": "medium",
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "total": 5.5
+  },
+  {
+   "round": 2,
+   "variant": "3.8 Flash / 思考low",
+   "model": "gemini-3.8-flash",
+   "level": "low",
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "total": 2.6
+  },
+  {
+   "round": 2,
+   "variant": "3.5 Flash-Lite / 思考minimal(既定)",
+   "model": "gemini-3.5-flash-lite",
+   "level": "minimal",
+   "first": 1.5,
+   "total": 2.5,
+   "usage": {
+    "promptTokenCount": 1988,
+    "candidatesTokenCount": 291,
+    "totalTokenCount": 2279,
+    "promptTokensDetails": [
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1820
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     }
+    ],
+    "serviceTier": "standard"
+   },
+   "finish": "STOP",
+   "text": "**書き起こし**\n爸，这肚子都快六个月了，陆安还没跟我领证，肯定是还惦记着秦暖。我不管，你赶快把她嫁出去！林浩明天就出来了，你给秦暖说，让她和林浩结婚去。王姨，帮我安排一下明天相亲，能尽快领证的那种。\n\n**意味**\nお父さん、このお腹はもう6ヶ月になるのに、ルー・アンはまだ私と婚姻届を出してくれない。きっとまだチン・ヌアンのことを忘れられないんだわ。どうにかして、彼女を早く嫁がせてよ！リン・ハオが明日出てくるから、チン・ヌアンに言って、あいつと結婚させなよ。王（ワン）おばさん、明日のお見合いを手配して。できるだけ早く婚姻届が出せるやつでお願い。\n\n**解説**\n1. **领证（リョンジェン）**\n   - 意味：婚姻届を役所に出して正式に入籍すること。中国では結婚式より法的な手続きが重視される。\n   - 確信度：高\n\n2. **相亲（シャンチン）**\n   - 意味：結婚を前提としたお見合いのこと。親や紹介者を通じて出会う伝統的な慣習。\n   - 確信度：高"
+  },
+  {
+   "round": 3,
+   "variant": "3.8 Flash / 思考medium(既定)",
+   "model": "gemini-3.8-flash",
+   "level": "medium",
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "total": 8.4
+  },
+  {
+   "round": 3,
+   "variant": "3.8 Flash / 思考low",
+   "model": "gemini-3.8-flash",
+   "level": "low",
+   "error": "HTTP 503: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+   "total": 6.6
+  },
+  {
+   "round": 3,
+   "variant": "3.5 Flash-Lite / 思考minimal(既定)",
+   "model": "gemini-3.5-flash-lite",
+   "level": "minimal",
+   "first": 1.1,
+   "total": 2.3,
+   "usage": {
+    "promptTokenCount": 1988,
+    "candidatesTokenCount": 308,
+    "totalTokenCount": 2296,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 168
+     },
+     {
+      "modality": "VIDEO",
+      "tokenCount": 1820
+     }
+    ],
+    "serviceTier": "standard"
+   },
+   "finish": "STOP",
+   "text": "1. 書き起こし\n爸，这肚子都快六个月了，陆安还没跟我领证，肯定是还惦记着秦暖，我不管，你赶快把她嫁出去。林浩明天就出来了，你跟秦暖说，让她和林浩结婚去。王姨，帮我安排一下明天相亲，能尽快领证的那种。\n\n2. 意味\nお父さん、このお腹はもう6ヶ月になるのに、陸安（ルアン）はまだ私と結婚証（入籍）をくれてないわ。きっとまだ秦暖（チン・ヌアン）に未練があるのよ。私は嫌だから、早くあの子を嫁に行かせてよ。林浩（リン・ハオ）が明日出所するんだから、秦暖に言って林浩と結婚させなさいよ。（電話で）王（ワン）おばさん、明日の見合いを手配して、すぐにでも婚姻届を出せるようなやつをお願い。\n\n3. 解説\n- **結婚証 (中国の婚姻制度):** 中国では役所で「結婚証」という赤い手帳を受け取って正式な夫婦となります。結婚式より法的な婚姻関係を重視する文化があります。（確信度: 高）\n- **相親 (お見合い):** 中国における結婚を前提としたお見合いのことで、現代でも親の紹介や仲介業者を通じて盛んに行われます。（確信度: 高）"
+  }
+ ]
+}
