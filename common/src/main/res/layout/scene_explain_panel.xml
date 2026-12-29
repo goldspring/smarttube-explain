@@ -47,6 +47,18 @@
             android:textSize="16sp" />
     </ScrollView>
 
+    <TextView
+        android:id="@+id/scene_explain_model"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/scene_range_button"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center"
+        android:textColor="@color/scene_range_button_text"
+        android:textSize="14sp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

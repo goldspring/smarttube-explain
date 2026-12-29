@@ -106,6 +106,13 @@ public class GeminiRequestTest {
         assertEquals("0s", offset(parts, 1, "startOffset"));
     }
 
+    @Test
+    public void fallsBackWhenSavedModelIsGone() {
+        assertEquals("gemini-helium", GeminiModel.find("gemini-helium").id);
+        assertEquals(GeminiModel.DEFAULT, GeminiModel.find("removed-model"));
+        assertEquals(GeminiModel.DEFAULT, GeminiModel.find(null));
+    }
+
     private static JSONArray parts(JSONObject body) throws JSONException {
         return body.getJSONArray("contents").getJSONObject(0).getJSONArray("parts");
     }

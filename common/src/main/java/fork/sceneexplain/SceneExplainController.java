@@ -14,21 +14,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.SimpleEditDialog;
  * 「場面を解説」ボタンの処理。区間を選び、Geminiの解説を表示し、閉じたら元の再生に戻す。
  */
 public class SceneExplainController extends BasePlayerController {
-    /** 操作パネルを出してからこれ以上進んでいたら、ボタンを押した位置のほうを使う。 */
-    private static final long BASE_VALID_MS = 30_000;
-    private long mControlsShownPosMs = -1;
     private Dialog mDialog;
-
-    @Override
-    public void onControlsShown(boolean shown) {
-        PlaybackView player = getPlayer();
-        mControlsShownPosMs = shown && player != null ? player.getPositionMs() : -1;
-    }
-
-    @Override
-    public void onSeekEnd() {
-        mControlsShownPosMs = -1; // 操作パネルを出したまま移動したので、出した時点の位置は使えない
-    }
 
     @Override
     public void onButtonClicked(int buttonId, int buttonState) {
@@ -39,7 +25,6 @@ public class SceneExplainController extends BasePlayerController {
 
     @Override
     public void onNewVideo(Video item) {
-        mControlsShownPosMs = -1;
         closeDialog();
     }
 
@@ -71,8 +56,10 @@ public class SceneExplainController extends BasePlayerController {
 
         closeDialog();
 
-        Scene scene = new Scene(player, activity, video, player.getPositionMs(), player.getPlayWhenReady(),
-                new SceneRange(durationSec, (int) (getBasePositionMs(player.getPositionMs()) / 1_000)));
+        // 区間は前回の分を引き継がず、ボタンを押した位置から毎回決め直す
+        long posMs = player.getPositionMs();
+        Scene scene = new Scene(player, activity, video, posMs, player.getPlayWhenReady(),
+                new SceneRange(durationSec, (int) (posMs / 1_000)));
         player.setPlayWhenReady(false);
         player.showOverlay(false);
         showRange(scene);
@@ -139,11 +126,6 @@ public class SceneExplainController extends BasePlayerController {
         });
     }
 
-    private long getBasePositionMs(long currentPosMs) {
-        long elapsedMs = currentPosMs - mControlsShownPosMs;
-        return mControlsShownPosMs >= 0 && elapsedMs >= 0 && elapsedMs <= BASE_VALID_MS ? mControlsShownPosMs : currentPosMs;
-    }
-
     /** ボタンを押す前の位置と再生状態に戻す。その間に別の動画へ移っていたら何もしない。 */
     private void restore(Scene scene) {
         if (isCurrent(scene)) {
@@ -206,6 +188,11 @@ public class SceneExplainController extends BasePlayerController {
         @Override
         public long getPositionMs() {
             return mPlayer.getPositionMs();
+        }
+
+        @Override
+        public long getDurationMs() {
+            return mPlayer.getDurationMs();
         }
     }
 }

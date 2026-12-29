@@ -6,7 +6,7 @@
     <string translatable="false" name="scene_range_start">最初  ◀  %1$s  ▶</string>
     <string translatable="false" name="scene_range_end">最後  ◀  %1$s  ▶</string>
     <string translatable="false" name="scene_range_length">%1$d秒間</string>
-    <string translatable="false" name="scene_range_preview">区間を再生</string>
+    <string translatable="false" name="scene_range_preview">区間をくり返し再生</string>
     <string translatable="false" name="scene_range_preview_stop">再生を止める</string>
     <string translatable="false" name="scene_range_confirm">解説する</string>
     <string translatable="false" name="scene_range_unsupported">ライブ配信など、長さの分からない動画は解説できません</string>
@@ -20,11 +20,13 @@
     <string translatable="false" name="scene_explain_reselect">区間を選び直す</string>
     <string translatable="false" name="scene_explain_again">もう一度</string>
     <string translatable="false" name="scene_explain_change_key">キーを変更</string>
+    <string translatable="false" name="scene_explain_model">モデル: %1$s</string>
+    <string translatable="false" name="scene_explain_choose_model">解説に使うモデル</string>
     <string translatable="false" name="scene_explain_key_title">Gemini APIキーを入力</string>
     <string translatable="false" name="scene_explain_key_invalid">キーを保存できませんでした。半角の英数字と記号だけか確かめてください。</string>
     <string translatable="false" name="scene_explain_error_key">APIキーが受け付けられませんでした。「キーを変更」から入力し直してください。</string>
-    <string translatable="false" name="scene_explain_error_quota">Geminiの利用上限に達しました。しばらく待ってから試してください。</string>
-    <string translatable="false" name="scene_explain_error_busy">Geminiが混み合っています。少し待ってから「もう一度」を押してください。</string>
+    <string translatable="false" name="scene_explain_error_quota">Geminiの利用上限に達しました。しばらく待つか、別のモデルに切り替えてください。</string>
+    <string translatable="false" name="scene_explain_error_busy">Geminiが混み合っています。少し待ってから「もう一度」を押すか、別のモデルに切り替えてください。</string>
     <string translatable="false" name="scene_explain_error_blocked">Geminiがこの場面への回答を控えました。区間を変えると通ることがあります。</string>
     <string translatable="false" name="scene_explain_error_network">Geminiにつながりませんでした。ネットワークを確かめてください。</string>
     <string translatable="false" name="scene_explain_error_other">解説を取得できませんでした。限定公開や非公開の動画は解説できません。</string>

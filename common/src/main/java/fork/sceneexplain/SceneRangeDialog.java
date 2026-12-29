@@ -19,10 +19,13 @@ class SceneRangeDialog extends OverlayDialog {
         void seekTo(int sec);
         void setPlaying(boolean playing);
         long getPositionMs();
+        long getDurationMs();
     }
 
     private static final long SEEK_DELAY_MS = 200;
     private static final long POLL_MS = 100;
+    /** 動画の最後まで再生すると次の動画へ移ってしまうので、その手前で区間の最初に戻す。 */
+    private static final long VIDEO_END_MARGIN_MS = 500;
     private final Handler mHandler = new Handler(Looper.getMainLooper());
     private final SceneRange mRange;
     private final Player mPlayer;
@@ -134,12 +137,13 @@ class SceneRangeDialog extends OverlayDialog {
         render();
     }
 
+    /** 止めるまで、区間の最後に来るたびに最初へ戻す。 */
     private void pollPreview() {
-        if (mPlayer.getPositionMs() >= mRange.getEnd() * 1_000L) {
-            stopPreview();
-        } else {
-            mHandler.postDelayed(mPoll, POLL_MS);
+        long endMs = Math.min(mRange.getEnd() * 1_000L, mPlayer.getDurationMs() - VIDEO_END_MARGIN_MS);
+        if (mPlayer.getPositionMs() >= endMs) {
+            mPlayer.seekTo(mRange.getStart());
         }
+        mHandler.postDelayed(mPoll, POLL_MS);
     }
 
     private void stopPreview() {
